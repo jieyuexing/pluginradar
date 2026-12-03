@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "as_of": "2026-11-26",
+  "as_of": "2026-12-03",
   "official_api": {
     "status": "not-available",
-    "as_of": "2026-11-26",
+    "as_of": "2026-12-03",
     "tracking_url": "https://github.com/pingdotgg/t3code/discussions/6714",
-    "summary": "No official plugin API in upstream docs/user yet. An experimental upstream PR that turns features into replaceable builtin plugins with hot reload (#40222, opened 2026-11-21) is labeled DO NOT MERGE and not merged. Open entries today: Custom CSS, MCP, Skills, and standalone apps over MCP/CLI.",
-    "summary_zh": "上游 docs/user 尚无官方插件 API。上游有一个把各功能改成可替换内置插件并支持热重载的实验 PR（#40222，2026-11-21 开），标着 DO NOT MERGE，未合入。当前官方开放入口：Custom CSS 主题、MCP、Skill 与经 MCP/CLI 连接的独立工具。"
+    "summary": "No official plugin API in upstream docs/user yet, and no plugin-system change has landed on main (checked 2026-12-03). The experimental upstream PR that turns features into replaceable builtin plugins with hot reload (#40222, opened 2026-11-21) is still labeled DO NOT MERGE, has no new commits since it opened and no review; outside contributors have stacked follow-up PRs on its branch (#45555, #45556, #45557), also unreviewed. Open entries today: Custom CSS, MCP, Skills, and standalone apps over MCP/CLI.",
+    "summary_zh": "上游 docs/user 尚无官方插件 API，main 上也还没有合入插件系统相关改动（2026-12-03 核对）。把各功能改成可替换内置插件并支持热重载的实验 PR（#40222，2026-11-21 开）仍标着 DO NOT MERGE，开出后没有新提交，也没有评审；有外部贡献者在它的分支上叠了后续 PR（#45555、#45556、#45557），同样未评审。当前官方开放入口：Custom CSS 主题、MCP、Skill 与经 MCP/CLI 连接的独立工具。"
   },
   "ideas": [
     {
@@ -45,10 +45,10 @@
       ],
       "demand": {
         "basis": "discussion",
-        "upvotes": 24,
-        "comments": 7,
+        "upvotes": 29,
+        "comments": 9,
         "url": "https://github.com/pingdotgg/t3code/discussions/6714",
-        "as_of": "2026-11-19"
+        "as_of": "2026-12-03"
       },
       "mount_today": {
         "type": "needs-plugin-api",
@@ -57,9 +57,9 @@
       },
       "review": {
         "value": "high",
-        "reasons": "Highest upvote count among the platform ideas (24 upvotes, 7 comments), and two later posts propose concrete designs, an RFC and a runnable prototype. docs/user on main still describe no plugin API.",
-        "reasons_zh": "平台类想法里 upvote 最多（24 个 upvote、7 条评论），后来又有两条帖子给出具体设计，一份 RFC 和一个可运行的原型。上游 main 的 docs/user 仍没有插件 API。",
-        "as_of": "2026-11-19",
+        "reasons": "29 upvotes and 9 comments (was 24 and 7 on 2026-11-19), the highest among the platform ideas, and two later posts propose concrete designs, an RFC and a runnable prototype. docs/user on main still describe no plugin API (read 2026-12-03).",
+        "reasons_zh": "29 个 upvote、9 条评论（2026-11-19 时为 24 和 7），平台类想法里最多；后来又有两条帖子给出具体设计，一份 RFC 和一个可运行的原型。上游 main 的 docs/user 仍没有插件 API（2026-12-03 核对）。",
+        "as_of": "2026-12-03",
         "action": "keep"
       },
       "status": "open"
@@ -105,10 +105,10 @@
       ],
       "demand": {
         "basis": "discussion",
-        "upvotes": 18,
+        "upvotes": 23,
         "comments": 11,
         "url": "https://github.com/pingdotgg/t3code/discussions/6837",
-        "as_of": "2026-11-19"
+        "as_of": "2026-12-03"
       },
       "mount_today": {
         "type": "needs-plugin-api",
@@ -117,9 +117,9 @@
       },
       "review": {
         "value": "high",
-        "reasons": "18 upvotes, 11 comments, and two more posts now ask for a hook at the moment a thread settles; the documented runOnSettle action only runs for worktree threads (thread-sidebar.md). Inference: most UI and orchestration ideas here would need this.",
-        "reasons_zh": "18 个 upvote、11 条评论，现在又有两条帖子要求在线程结束时挂钩子；文档里的 runOnSettle 只对工作树线程生效（thread-sidebar.md）。推断：这里大多数界面类和编排类想法都需要它。",
-        "as_of": "2026-11-19",
+        "reasons": "23 upvotes, 11 comments (was 18 upvotes on 2026-11-19), and two more posts ask for a hook at the moment a thread settles; the documented runOnSettle action still only runs in the thread's worktree (thread-sidebar.md, read 2026-12-03). Inference: most UI and orchestration ideas here would need this.",
+        "reasons_zh": "23 个 upvote、11 条评论（2026-11-19 时为 18 个 upvote），另有两条帖子要求在线程结束时挂钩子；文档里的 runOnSettle 仍只在线程的工作树里运行（thread-sidebar.md，2026-12-03 核对）。推断：这里大多数界面类和编排类想法都需要它。",
+        "as_of": "2026-12-03",
         "action": "keep"
       },
       "status": "open"
@@ -275,10 +275,10 @@
       ],
       "demand": {
         "basis": "discussion",
-        "upvotes": 41,
-        "comments": 26,
+        "upvotes": 49,
+        "comments": 29,
         "url": "https://github.com/pingdotgg/t3code/discussions/6889",
-        "as_of": "2026-11-26"
+        "as_of": "2026-12-03"
       },
       "mount_today": {
         "type": "mcp",
@@ -288,9 +288,9 @@
       },
       "review": {
         "value": "high",
-        "reasons": "41 upvotes and 26 comments. A companion app that reads thread state over the official MCP server already exists (t3buddy, works-today.md), so a first version needs no plugin API.",
-        "reasons_zh": "41 个 upvote、26 条评论。经官方 MCP 服务器读线程状态的伴侣应用已经存在（t3buddy，见 works-today.md），做第一版不需要插件 API。",
-        "as_of": "2026-11-26",
+        "reasons": "49 upvotes and 29 comments (was 41 and 26 on 2026-11-26). A companion app that reads thread state over the official MCP server already exists (t3buddy, works-today.md), so a first version needs no plugin API.",
+        "reasons_zh": "49 个 upvote、29 条评论（2026-11-26 时为 41 和 26）。经官方 MCP 服务器读线程状态的伴侣应用已经存在（t3buddy，见 works-today.md），做第一版不需要插件 API。",
+        "as_of": "2026-12-03",
         "action": "keep"
       },
       "status": "open"
@@ -444,10 +444,10 @@
       ],
       "demand": {
         "basis": "discussion",
-        "upvotes": 37,
+        "upvotes": 42,
         "comments": 20,
         "url": "https://github.com/pingdotgg/t3code/discussions/6762",
-        "as_of": "2026-11-26"
+        "as_of": "2026-12-03"
       },
       "mount_today": {
         "type": "needs-plugin-api",
@@ -456,9 +456,9 @@
       },
       "review": {
         "value": "high",
-        "reasons": "37 upvotes and 20 comments, plus a mobile post with 12 upvotes and 8 comments; docs/user describe no read-aloud for replies. Inference: a per-message action is a natural plugin, and it helps ordinary users who read away from the screen.",
-        "reasons_zh": "37 个 upvote、20 条评论，另有一条手机端帖子（12 个 upvote、8 条评论）；docs/user 没有朗读回复的功能。推断：逐条消息的操作很适合做成插件，对离开屏幕阅读的普通用户有用。",
-        "as_of": "2026-11-26",
+        "reasons": "42 upvotes and 20 comments (was 37 on 2026-11-26), plus a mobile post with 16 upvotes and 9 comments; docs/user describe no read-aloud for replies (read 2026-12-03). Inference: a per-message action is a natural plugin, and it helps ordinary users who read away from the screen.",
+        "reasons_zh": "42 个 upvote、20 条评论（2026-11-26 时为 37 个 upvote），另有一条手机端帖子（16 个 upvote、9 条评论）；docs/user 没有朗读回复的功能（2026-12-03 核对）。推断：逐条消息的操作很适合做成插件，对离开屏幕阅读的普通用户有用。",
+        "as_of": "2026-12-03",
         "action": "keep"
       },
       "status": "open"
@@ -535,10 +535,10 @@
       ],
       "demand": {
         "basis": "discussion",
-        "upvotes": 23,
-        "comments": 12,
+        "upvotes": 29,
+        "comments": 17,
         "url": "https://github.com/pingdotgg/t3code/discussions/15137",
-        "as_of": "2026-11-23"
+        "as_of": "2026-12-03"
       },
       "mount_today": {
         "type": "needs-plugin-api",
@@ -548,9 +548,9 @@
       },
       "review": {
         "value": "medium",
-        "reasons": "23 upvotes, 12 comments (was 16 and 7 on 2026-11-19), plus a second post asking for the same data in orchestrator_capabilities. docs/user/outside-agents.md still lists projects, threads, providers and models, not quota (read 2026-11-23). It is a small addition to T3's own MCP server, and quota-aware routing depends on it (inference).",
-        "reasons_zh": "23 个 upvote、12 条评论（2026-11-19 时为 16 和 7），另有一条帖子要求在 orchestrator_capabilities 里给出同样的数据。docs/user/outside-agents.md 仍只列项目、线程、提供方和模型，没有额度（2026-11-23 核对）。这是给 T3 自己的 MCP 服务器加个小功能，按额度选提供方以它为前提（推断）。",
-        "as_of": "2026-11-23",
+        "reasons": "29 upvotes, 17 comments (was 23 and 12 on 2026-11-23), plus a second post asking for the same data in orchestrator_capabilities. docs/user/outside-agents.md still lists projects, threads, providers and models, not quota (read 2026-12-03). It is a small addition to T3's own MCP server, and quota-aware routing depends on it (inference).",
+        "reasons_zh": "29 个 upvote、17 条评论（2026-11-23 时为 23 和 12），另有一条帖子要求在 orchestrator_capabilities 里给出同样的数据。docs/user/outside-agents.md 仍只列项目、线程、提供方和模型，没有额度（2026-12-03 核对）。这是给 T3 自己的 MCP 服务器加个小功能，按额度选提供方以它为前提（推断）。",
+        "as_of": "2026-12-03",
         "action": "keep"
       },
       "status": "open"
@@ -612,10 +612,10 @@
       ],
       "demand": {
         "basis": "discussion",
-        "upvotes": 51,
-        "comments": 15,
+        "upvotes": 65,
+        "comments": 22,
         "url": "https://github.com/pingdotgg/t3code/discussions/11998",
-        "as_of": "2026-11-23"
+        "as_of": "2026-12-03"
       },
       "mount_today": {
         "type": "needs-plugin-api",
@@ -624,9 +624,9 @@
       },
       "review": {
         "value": "medium",
-        "reasons": "51 upvotes and 15 comments (was 46 and 13 on 2026-11-19), still the second highest upvote count here after shader-feedback-effects. docs/user still list only the group-by-project beta (thread-sidebar.md, read 2026-11-23). It needs sidebar internals, so upstream may build it as a core feature (inference).",
-        "reasons_zh": "51 个 upvote、15 条评论（2026-11-19 时为 46 和 13），仍是全表第二高，仅次于 shader-feedback-effects。docs/user 仍只有按项目分组的测试版（thread-sidebar.md，2026-11-23 核对）。它要用到侧边栏内部逻辑，上游可能直接做成核心功能（推断）。",
-        "as_of": "2026-11-23",
+        "reasons": "65 upvotes and 22 comments (was 51 and 15 on 2026-11-23), still the second highest upvote count here after shader-feedback-effects. docs/user still list only the group-by-project beta (thread-sidebar.md, read 2026-12-03). It needs sidebar internals, so upstream may build it as a core feature (inference).",
+        "reasons_zh": "65 个 upvote、22 条评论（2026-11-23 时为 51 和 15），仍是全表第二高，仅次于 shader-feedback-effects。docs/user 仍只有按项目分组的测试版（thread-sidebar.md，2026-12-03 核对）。它要用到侧边栏内部逻辑，上游可能直接做成核心功能（推断）。",
+        "as_of": "2026-12-03",
         "action": "keep"
       },
       "status": "open"
@@ -670,8 +670,8 @@
       "slug": "sandbox-environment-providers",
       "title": "On-demand cloud sandbox environments through pluggable providers",
       "title_zh": "按需创建云端沙箱环境的可插拔提供方",
-      "problem": "Asks for environments created on demand for each task or worktree through a user-configured sandbox broker or per-backend drivers (Boat, Daytona and similar), so no always-on server has to be kept. T3 would then connect through its existing remote or pairing flow. Three separate posts describe the same need, the third for one-click Docker Sandbox environments; counts are not added.",
-      "problem_zh": "希望为每个任务或工作树按需创建环境，通过用户配置的沙箱代理或各后端的驱动（Boat、Daytona 等），不用常驻服务器。T3 再经现有的远程或配对流程连上去。三条帖子描述同一个需求，第三条要的是一键创建 Docker Sandbox 环境；数字不相加。",
+      "problem": "Asks for environments created on demand for each task or worktree through a user-configured sandbox broker or per-backend drivers (Boat, Daytona and similar), so no always-on server has to be kept. T3 would then connect through its existing remote or pairing flow. Four separate posts describe the same need, the third for one-click Docker Sandbox environments and the fourth for running delegated subagents in short-lived sandbox VMs that stay visible and steerable as T3 threads; counts are not added.",
+      "problem_zh": "希望为每个任务或工作树按需创建环境，通过用户配置的沙箱代理或各后端的驱动（Boat、Daytona 等），不用常驻服务器。T3 再经现有的远程或配对流程连上去。四条帖子描述同一个需求，第三条要的是一键创建 Docker Sandbox 环境，第四条要让委派的子代理跑在临时沙箱虚拟机里，并且仍能作为 T3 线程查看和操控；数字不相加。",
       "category": "platform",
       "sources": [
         {
@@ -688,14 +688,19 @@
           "url": "https://github.com/pingdotgg/t3code/discussions/7841",
           "title": "Idea: one-click Docker Sandbox (sbx) environments in Settings → Connections",
           "date": "2026-08-21"
+        },
+        {
+          "url": "https://github.com/pingdotgg/t3code/discussions/40461",
+          "title": "Native support for ephemeral sandbox VM subagents (e.g. Vercel Sandbox) with live T3 thread streaming & interaction",
+          "date": "2026-11-21"
         }
       ],
       "demand": {
         "basis": "discussion",
-        "upvotes": 18,
+        "upvotes": 24,
         "comments": 11,
         "url": "https://github.com/pingdotgg/t3code/discussions/18019",
-        "as_of": "2026-11-19"
+        "as_of": "2026-12-03"
       },
       "mount_today": {
         "type": "needs-plugin-api",
@@ -704,9 +709,9 @@
       },
       "review": {
         "value": "high",
-        "reasons": "Three posts ask for it: 18 upvotes and 11 comments, 14 upvotes and 12 comments, and a Docker Sandboxes post with 18 upvotes and 10 comments, which notes that connecting over SSH already works. Provider drivers are the kind of thing a plugin API is for (inference).",
-        "reasons_zh": "三条帖子都在要：18 个 upvote、11 条评论；14 个 upvote、12 条评论；以及一条 Docker Sandboxes 帖子，18 个 upvote、10 条评论，并指出走 SSH 连接现在就能用。提供方驱动正是插件 API 该承载的东西（推断）。",
-        "as_of": "2026-11-19",
+        "reasons": "Four posts ask for it (read 2026-12-03): 24 upvotes and 11 comments, 16 upvotes and 14 comments, a Docker Sandboxes post with 21 upvotes and 11 comments, which notes that connecting over SSH already works, and a post with 5 upvotes about delegated subagents in short-lived VMs. Provider drivers are the kind of thing a plugin API is for (inference).",
+        "reasons_zh": "四条帖子都在要（2026-12-03 读取）：24 个 upvote、11 条评论；16 个 upvote、14 条评论；一条 Docker Sandboxes 帖子，21 个 upvote、11 条评论，并指出走 SSH 连接现在就能用；还有一条 5 个 upvote 的帖子，讲委派子代理跑在临时虚拟机里。提供方驱动正是插件 API 该承载的东西（推断）。",
+        "as_of": "2026-12-03",
         "action": "keep"
       },
       "status": "open"
@@ -737,10 +742,10 @@
       ],
       "demand": {
         "basis": "discussion",
-        "upvotes": 15,
-        "comments": 4,
+        "upvotes": 20,
+        "comments": 6,
         "url": "https://github.com/pingdotgg/t3code/discussions/11266",
-        "as_of": "2026-11-19"
+        "as_of": "2026-12-03"
       },
       "mount_today": {
         "type": "needs-plugin-api",
@@ -749,9 +754,55 @@
       },
       "review": {
         "value": "medium",
-        "reasons": "Two posts with 15 upvotes each (4 and 8 comments) plus a copy-on-write post (6 upvotes). docs/user describe an opt-in fast worktree checkout beta on macOS (project-settings.md), which speeds up worktrees but does not make the workspace pluggable.",
-        "reasons_zh": "两条帖子各 15 个 upvote（4 条和 8 条评论），另有一条写时复制的帖子（6 个 upvote）。docs/user 有 macOS 上可选的快速工作树检出测试版（project-settings.md），它让工作树更快，但没有让工作区可插拔。",
-        "as_of": "2026-11-19",
+        "reasons": "Two posts with 20 and 15 upvotes (6 and 8 comments) plus a copy-on-write post (6 upvotes), read 2026-12-03. docs/user describe an opt-in fast worktree checkout beta on macOS (project-settings.md), which speeds up worktrees but does not make the workspace pluggable.",
+        "reasons_zh": "两条帖子分别有 20 和 15 个 upvote（6 条和 8 条评论），另有一条写时复制的帖子（6 个 upvote），2026-12-03 读取。docs/user 有 macOS 上可选的快速工作树检出测试版（project-settings.md），它让工作树更快，但没有让工作区可插拔。",
+        "as_of": "2026-12-03",
+        "action": "keep"
+      },
+      "status": "open"
+    },
+    {
+      "slug": "issue-tracker-scm-adapters",
+      "title": "Adapters for issue trackers and source control hosts outside the built-in list",
+      "title_zh": "为内置清单之外的 issue 跟踪系统和代码托管服务接入适配器",
+      "problem": "T3 Code connects the issue trackers and source control hosts it has built-in drivers for (source-control.md lists Linear and Jira Cloud among the trackers). Asks for a small documented contract so an internal or self-hosted tracker, or an unsupported host, can be connected through an adapter that lives outside T3 Code. The first post, for issue trackers over a REST contract, links a working prototype in the author's fork; later comments add self-hosted trackers and ask for an MCP option. Two other posts ask the same for source control hosts, one describing a workaround that wraps the glab command line. Counts are not added.",
+      "problem_zh": "T3 Code 只能接入有内置驱动的 issue 跟踪系统和代码托管服务（source-control.md 列出的跟踪系统有 Linear 和 Jira Cloud）。希望有一个有文档的小接口契约，让内部或自托管的跟踪系统、不受支持的托管服务经 T3 Code 之外的适配器接入。第一条帖子要的是经 REST 契约接入 issue 跟踪系统，附了作者 fork 里可运行的原型；后续评论补充了自托管跟踪系统的用例，并希望也能经 MCP 接入。另两条帖子对代码托管服务提出同样的要求，其中一条描述了包装 glab 命令行的变通办法。数字不相加。",
+      "category": "git",
+      "sources": [
+        {
+          "url": "https://github.com/pingdotgg/t3code/discussions/42343",
+          "title": "Custom issue trackers through a small REST contract",
+          "date": "2026-11-24"
+        },
+        {
+          "url": "https://github.com/pingdotgg/t3code/discussions/34153",
+          "title": "Let a project register its own source control provider",
+          "date": "2026-11-11"
+        },
+        {
+          "url": "https://github.com/pingdotgg/t3code/discussions/13112",
+          "title": "Pluggable source control providers (custom CLI-backed providers for unsupported hosts)",
+          "date": "2026-09-22"
+        }
+      ],
+      "demand": {
+        "basis": "discussion",
+        "upvotes": 5,
+        "comments": 3,
+        "url": "https://github.com/pingdotgg/t3code/discussions/42343",
+        "as_of": "2026-12-03"
+      },
+      "mount_today": {
+        "type": "needs-plugin-api",
+        "note": "An MCP server added under mcpServers (tools.md) can give agents a tracker's tools today, but the docs describe the Issues panel only for the built-in providers (source-control.md), and a comment reports that linking an issue from another tracker is refused.",
+        "note_zh": "在 mcpServers 下加一个 MCP 服务器（tools.md），现在就能让 Agent 用上跟踪系统的工具；但文档里的 Issues 面板只支持内置提供方（source-control.md），评论里也说关联其他跟踪系统的 issue 会被拒绝。",
+        "docs": "https://github.com/pingdotgg/t3code/blob/main/docs/user/source-control.md"
+      },
+      "review": {
+        "value": "medium",
+        "reasons": "Three independent posts (5, 3 and 6 upvotes, read 2026-12-03) and a working prototype in the first; several comments add self-hosted trackers and enterprise hosts. Upvotes are low, and upstream may keep adding providers one by one (inference).",
+        "reasons_zh": "三条独立帖子（5、3、6 个 upvote，2026-12-03 读取），第一条附可运行原型；多条评论补充了自托管跟踪系统和企业托管服务的用例。赞数不高，上游也可能继续逐个加提供方（推断）。",
+        "as_of": "2026-12-03",
         "action": "keep"
       },
       "status": "open"
@@ -898,10 +949,10 @@
       ],
       "demand": {
         "basis": "discussion",
-        "upvotes": 18,
-        "comments": 8,
+        "upvotes": 23,
+        "comments": 9,
         "url": "https://github.com/pingdotgg/t3code/discussions/16459",
-        "as_of": "2026-11-19"
+        "as_of": "2026-12-03"
       },
       "mount_today": {
         "type": "needs-plugin-api",
@@ -910,44 +961,9 @@
       },
       "review": {
         "value": "medium",
-        "reasons": "18 upvotes, 8 comments, plus a second post (4 upvotes). Pull request watching is already documented (source-control.md), so most of the ask extends a core feature; related to watch-command (inference).",
-        "reasons_zh": "18 个 upvote、8 条评论，另有一条帖子（4 个 upvote）。拉取请求监视已有文档（source-control.md），所以这条大部分是在扩展核心功能；与 watch-command 有关（推断）。",
-        "as_of": "2026-11-19",
-        "action": "keep"
-      },
-      "status": "open"
-    },
-    {
-      "slug": "shared-mcp-servers",
-      "title": "Shared MCP servers for every provider and account",
-      "title_zh": "各提供方与账号共用的 MCP 服务器",
-      "problem": "With more than one provider account, each account keeps its own MCP configuration, so a server such as Linear is set up again for every account. Asks T3 to own a per-environment list of MCP servers and attach it to every provider session, with rules and skills as possible follow-ups. The author reports a working prototype. Single source.",
-      "problem_zh": "有多个提供方账号时，每个账号各自保存 MCP 配置，像 Linear 这样的服务器要为每个账号重配一遍。希望由 T3 保存一份按环境的 MCP 服务器列表，并挂到每个提供方会话上，规则和 Skill 可以之后再做。作者说已有可用的原型。仅此一个来源。",
-      "category": "skills-mcp",
-      "sources": [
-        {
-          "url": "https://github.com/pingdotgg/t3code/discussions/14118",
-          "title": "Environment-level MCP servers (and later rules/skills) shared by every provider and account",
-          "date": "2026-09-28"
-        }
-      ],
-      "demand": {
-        "basis": "discussion",
-        "upvotes": 37,
-        "comments": 15,
-        "url": "https://github.com/pingdotgg/t3code/discussions/14118",
-        "as_of": "2026-11-23"
-      },
-      "mount_today": {
-        "type": "needs-plugin-api",
-        "note": "The user docs read for this list describe MCP servers set up in each provider (composer.md); none describes an environment-level list shared across providers. Not checked exhaustively.",
-        "note_zh": "为这份清单读过的用户文档里，MCP 服务器都是在各提供方里配置的（composer.md）；没有哪条描述了跨提供方共用的环境级列表。没有穷尽检查。"
-      },
-      "review": {
-        "value": "high",
-        "reasons": "37 upvotes and 15 comments from a single post (was 31 upvotes on 2026-11-19); the author reports a working prototype. docs/user still describe MCP servers per provider (composer.md), not an environment-level list (read 2026-11-23).",
-        "reasons_zh": "单条帖子 37 个 upvote、15 条评论（2026-11-19 时为 31 个 upvote），作者说已有可用的原型。docs/user 仍是各提供方各自配置 MCP 服务器（composer.md），没有环境级列表（2026-11-23 核对）。",
-        "as_of": "2026-11-23",
+        "reasons": "23 upvotes, 9 comments (was 18 and 8 on 2026-11-19), plus a second post (4 upvotes). Pull request watching is documented and stops when the pull request merges or closes (source-control.md, read 2026-12-03), so most of the ask extends a core feature; related to watch-command (inference).",
+        "reasons_zh": "23 个 upvote、9 条评论（2026-11-19 时为 18 和 8），另有一条帖子（4 个 upvote）。拉取请求监视已有文档，在 PR 合并或关闭时停止（source-control.md，2026-12-03 核对），所以这条大部分是在扩展核心功能；与 watch-command 有关（推断）。",
+        "as_of": "2026-12-03",
         "action": "keep"
       },
       "status": "open"
