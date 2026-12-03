@@ -24,6 +24,11 @@ function ghJson(args, retries = 1) {
   throw lastErr;
 }
 
+// REST 列表一律翻到底：GitHub 默认每页 30 条，只取一页会静默漏掉后面的结果。
+function ghPages(path) {
+  return ghJson(["api", "--paginate", "--slurp", path]);
+}
+
 function graphql(query, vars = {}) {
   const args = ["api", "graphql", "-f", `query=${query}`];
   for (const [k, v] of Object.entries(vars)) {
@@ -58,11 +63,11 @@ function fetchExistingDiscussions(numbers) {
   return result;
 }
 
-function fetchRecentCandidates(sinceIso, knownNumbers, maxPages = 3) {
+function fetchRecentCandidates(sinceIso, knownNumbers) {
   const candidates = [];
   let cursor = null;
   let scanned = 0;
-  for (let page = 0; page < maxPages; page += 1) {
+  for (;;) {
     const data = graphql(
       `query($cursor: String) {
         repository(owner: "${UPSTREAM_OWNER}", name: "${UPSTREAM_REPO}") {
@@ -100,14 +105,13 @@ function fetchRecentCandidates(sinceIso, knownNumbers, maxPages = 3) {
         });
       }
     }
-    if (!conn.pageInfo.hasNextPage) break;
+    if (!conn.pageInfo.hasNextPage) return { scanned, candidates };
     cursor = conn.pageInfo.endCursor;
   }
-  return { scanned, candidates };
 }
 
 function fetchDocsChanges(sinceIso) {
-  const commits = ghJson(["api", `repos/${UPSTREAM_OWNER}/${UPSTREAM_REPO}/commits?path=docs/user&since=${encodeURIComponent(sinceIso)}&per_page=30`]);
+  const commits = ghPages(`repos/${UPSTREAM_OWNER}/${UPSTREAM_REPO}/commits?path=docs/user&since=${encodeURIComponent(sinceIso)}&per_page=100`).flat();
   const files = ghJson(["api", `repos/${UPSTREAM_OWNER}/${UPSTREAM_REPO}/contents/docs/user`]).map((f) => f.name);
   return {
     totalFiles: files.length,
@@ -122,10 +126,9 @@ function fetchDocsChanges(sinceIso) {
 
 function fetchOfficialApiSignals() {
   const pr34534 = ghJson(["api", `repos/${UPSTREAM_OWNER}/${UPSTREAM_REPO}/pulls/34534`]);
-  const searchPrs = ghJson([
-    "api",
-    `search/issues?q=${encodeURIComponent(`repo:${UPSTREAM_OWNER}/${UPSTREAM_REPO} is:pr is:open (plugin OR extension) in:title`)}&per_page=10`,
-  ]);
+  const searchPrs = ghPages(
+    `search/issues?q=${encodeURIComponent(`repo:${UPSTREAM_OWNER}/${UPSTREAM_REPO} is:pr is:open (plugin OR extension) in:title`)}&per_page=100`,
+  ).flatMap((page) => page.items);
   return {
     pr34534: {
       state: pr34534.state,
@@ -135,7 +138,7 @@ function fetchOfficialApiSignals() {
       comments: pr34534.comments,
       reviewComments: pr34534.review_comments,
     },
-    openPluginPrs: searchPrs.items.map((p) => ({
+    openPluginPrs: searchPrs.map((p) => ({
       number: p.number,
       title: p.title,
       url: p.html_url,
@@ -255,7 +258,7 @@ function main() {
   }
 
   console.log(`\n## 4. 新候选讨论 (扫描 ${scanned} 条更新讨论，筛出 ${candidates.length} 条)`);
-  for (const c of candidates.slice(0, 20)) {
+  for (const c of candidates) {
     console.log(`- #${c.number} [${c.upvotes}↑ ${c.comments}💬${c.keywordHit ? " kw" : ""}] (${c.createdAt}) ${c.title}\n  ${c.url}\n  ${c.snippet}`);
   }
 
