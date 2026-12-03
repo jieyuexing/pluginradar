@@ -5,7 +5,7 @@
     "status": "not-available",
     "as_of": "2026-12-03",
     "tracking_url": "https://github.com/pingdotgg/t3code/discussions/6714",
-    "summary": "No official plugin API in upstream docs/user yet, and no plugin-system change has landed on main (checked 2026-12-03). The experimental upstream PR that turns features into replaceable builtin plugins with hot reload (#40222, opened 2026-11-21) is still labeled DO NOT MERGE, has no new commits since it opened and no review; outside contributors have stacked follow-up PRs on its branch (#45555, #45556, #45557), also unreviewed. Open entries today: Custom CSS, MCP, Skills, and standalone apps over MCP/CLI.",
+    "summary": "No official plugin API in upstream docs/user yet, and no plugin-system change has landed on main (checked 2026-12-03). The experimental upstream PR that turns features into replaceable builtin plugins with hot reload (#40222, opened 2026-11-21) is still labeled DO NOT MERGE, has no new commits since it opened and no review; an outside contributor has stacked follow-up PRs on its branch (#45555, #45556, #45557), also unreviewed. Open entries today: Custom CSS, MCP, Skills, and standalone apps over MCP/CLI.",
     "summary_zh": "上游 docs/user 尚无官方插件 API，main 上也还没有合入插件系统相关改动（2026-12-03 核对）。把各功能改成可替换内置插件并支持热重载的实验 PR（#40222，2026-11-21 开）仍标着 DO NOT MERGE，开出后没有新提交，也没有评审；有外部贡献者在它的分支上叠了后续 PR（#45555、#45556、#45557），同样未评审。当前官方开放入口：Custom CSS 主题、MCP、Skill 与经 MCP/CLI 连接的独立工具。"
   },
   "ideas": [
