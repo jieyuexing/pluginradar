@@ -624,8 +624,48 @@
       },
       "review": {
         "value": "medium",
-        "reasons": "65 upvotes and 22 comments (was 51 and 15 on 2026-11-23), still the second highest upvote count here after shader-feedback-effects. docs/user still list only the group-by-project beta (thread-sidebar.md, read 2026-12-03). It needs sidebar internals, so upstream may build it as a core feature (inference).",
-        "reasons_zh": "65 个 upvote、22 条评论（2026-11-23 时为 51 和 15），仍是全表第二高，仅次于 shader-feedback-effects。docs/user 仍只有按项目分组的测试版（thread-sidebar.md，2026-12-03 核对）。它要用到侧边栏内部逻辑，上游可能直接做成核心功能（推断）。",
+        "reasons": "65 upvotes and 22 comments (was 51 and 15 on 2026-11-23), third highest here after shader-feedback-effects and project-groups, which groups projects rather than threads inside one project. docs/user still list only the group-by-project beta (thread-sidebar.md, read 2026-12-03). It needs sidebar internals, so upstream may build it as a core feature (inference).",
+        "reasons_zh": "65 个 upvote、22 条评论（2026-11-23 时为 51 和 15），全表第三高，仅次于 shader-feedback-effects 和给项目分组的 project-groups（后者分的是项目，不是项目内的线程）。docs/user 仍只有按项目分组的测试版（thread-sidebar.md，2026-12-03 核对）。它要用到侧边栏内部逻辑，上游可能直接做成核心功能（推断）。",
+        "as_of": "2026-12-03",
+        "action": "keep"
+      },
+      "status": "open"
+    },
+    {
+      "slug": "project-groups",
+      "title": "Group projects into spaces or collapsible folders",
+      "title_zh": "把项目分进空间或可折叠的文件夹",
+      "problem": "With dozens of projects across clients, products and side work, the sidebar's project list is one flat list. One post asks for switchable Spaces that each show only their own projects and threads; a later post asks for named, collapsible groups of projects in the existing sidebar, and says it differs from grouping threads inside a project (thread-groups-colors). A 2026-12-01 comment on the first post links a fork that adds nested folders above project folders, stored in server settings. The sidebar docs list a group-by-project mode (docs/user/thread-sidebar.md), not groups of projects.",
+      "problem_zh": "项目一多（不同客户、产品、个人项目），侧边栏的项目列表就是一长串平铺。一条帖子要可切换的 Spaces，每个空间只显示自己的项目和线程；后来一条帖子要在现有侧边栏里给项目建可折叠的命名分组，并说明这和在项目里给线程分组（thread-groups-colors）不是一回事。第一条帖子下 2026-12-01 的评论给出一个 fork，在项目文件夹上面加了多级文件夹，结构存在服务端设置里。侧边栏文档只有按项目分组的模式（docs/user/thread-sidebar.md），没有给项目分组。",
+      "category": "sidebar",
+      "sources": [
+        {
+          "url": "https://github.com/pingdotgg/t3code/discussions/6733",
+          "title": "[Feature]: Multiple Spaces for organizing projects and threads (Arc/Zen-style)",
+          "date": "2026-04-22"
+        },
+        {
+          "url": "https://github.com/pingdotgg/t3code/discussions/34694",
+          "title": "Group projects into collapsible folders in the sidebar",
+          "date": "2026-11-12"
+        }
+      ],
+      "demand": {
+        "basis": "discussion",
+        "upvotes": 76,
+        "comments": 30,
+        "url": "https://github.com/pingdotgg/t3code/discussions/6733",
+        "as_of": "2026-12-03"
+      },
+      "mount_today": {
+        "type": "needs-plugin-api",
+        "note": "Groups need stored data and sidebar logic; Custom CSS cannot know which project belongs to which group. The fork stores the tree in server settings, which no open entry lets a third party extend.",
+        "note_zh": "分组需要保存数据和侧边栏逻辑；Custom CSS 无从知道哪个项目属于哪个分组。那个 fork 把分组结构存在服务端设置里，现有开放入口都不允许第三方扩展这部分。"
+      },
+      "review": {
+        "value": "medium",
+        "reasons": "76 upvotes and 30 comments on the first post, 15 upvotes on the second (counts not added), and a fork with nested project folders (not run for this list). docs/user list only the group-by-project mode (thread-sidebar.md, read 2026-12-03). It needs sidebar internals and stored settings, so upstream may build it as a core feature (inference).",
+        "reasons_zh": "第一条帖子 76 个 upvote、30 条评论，第二条 15 个 upvote（不相加），另有一个实现了项目多级文件夹的 fork（本列表没有运行过）。docs/user 只有按项目分组的模式（thread-sidebar.md，2026-12-03 核对）。它要用到侧边栏内部逻辑和设置存储，上游可能直接做成核心功能（推断）。",
         "as_of": "2026-12-03",
         "action": "keep"
       },
