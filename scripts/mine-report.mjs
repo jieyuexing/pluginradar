@@ -11,7 +11,7 @@ const UPSTREAM_OWNER = "pingdotgg";
 const UPSTREAM_REPO = "t3code";
 const KEYWORD_RE = /\b(plugin|plugins|extension|extensions|hook|hooks|webhook|integration|panel|widget|notification|provider|mcp|skill|theme|tray|sidebar|addon|mod|mods)\b/i;
 
-function ghJson(args, retries = 1) {
+function ghJson(args, retries = 3) {
   let lastErr;
   for (let i = 0; i <= retries; i += 1) {
     try {
@@ -63,21 +63,27 @@ function fetchExistingDiscussions(numbers) {
   return result;
 }
 
+// GitHub 的 UPDATED_AT 排序和返回的 updatedAt 并不一致（实测同一次翻页里逆序可达约 20 天），
+// 按时间提前停会漏，所以每次扫完全部讨论再按 updatedAt 过滤；页数上限取 totalCount 推算，超了直接报错。
 function fetchRecentCandidates(sinceIso, knownNumbers) {
-  const candidates = [];
+  const hits = [];
+  const seenCursors = new Set();
   let cursor = null;
   let scanned = 0;
-  for (;;) {
+  let inWindow = 0;
+  let maxPages = Infinity;
+  for (let page = 0; ; page += 1) {
+    if (page >= maxPages) throw new Error(`讨论翻页超过上限 ${maxPages} 页，停止以免死循环`);
     const data = graphql(
       `query($cursor: String) {
         repository(owner: "${UPSTREAM_OWNER}", name: "${UPSTREAM_REPO}") {
           discussions(first: 100, after: $cursor, orderBy: { field: UPDATED_AT, direction: DESC }) {
+            totalCount
             pageInfo { hasNextPage endCursor }
             nodes {
               number title closed createdAt updatedAt url upvoteCount
               category { name }
               comments { totalCount }
-              bodyText
             }
           }
         }
@@ -85,29 +91,45 @@ function fetchRecentCandidates(sinceIso, knownNumbers) {
       cursor ? { cursor } : {},
     );
     const conn = data.repository.discussions;
+    if (page === 0) maxPages = Math.ceil(conn.totalCount / 100) + 5;
     for (const d of conn.nodes) {
       scanned += 1;
-      if (d.updatedAt < sinceIso) return { scanned, candidates };
+      if (d.updatedAt < sinceIso) continue;
+      inWindow += 1;
       if (d.closed || knownNumbers.has(d.number)) continue;
       if (d.category?.name !== "Ideas") continue;
       const keywordHit = KEYWORD_RE.test(d.title);
-      if (d.upvoteCount >= 5 || (keywordHit && d.upvoteCount >= 3)) {
-        candidates.push({
-          number: d.number,
-          title: d.title,
-          url: d.url,
-          createdAt: d.createdAt.slice(0, 10),
-          updatedAt: d.updatedAt.slice(0, 10),
-          upvotes: d.upvoteCount,
-          comments: d.comments.totalCount,
-          keywordHit,
-          snippet: (d.bodyText ?? "").replace(/\s+/g, " ").trim().slice(0, 360),
-        });
-      }
+      if (d.upvoteCount >= 5 || (keywordHit && d.upvoteCount >= 3)) hits.push({ ...d, keywordHit });
     }
-    if (!conn.pageInfo.hasNextPage) return { scanned, candidates };
+    if (!conn.pageInfo.hasNextPage) break;
+    if (seenCursors.has(conn.pageInfo.endCursor)) throw new Error("讨论翻页游标重复，停止以免死循环");
+    seenCursors.add(conn.pageInfo.endCursor);
     cursor = conn.pageInfo.endCursor;
   }
+  const bodies = fetchDiscussionBodies(hits.map((d) => d.number));
+  const candidates = hits.map((d) => ({
+    number: d.number,
+    title: d.title,
+    url: d.url,
+    createdAt: d.createdAt.slice(0, 10),
+    updatedAt: d.updatedAt.slice(0, 10),
+    upvotes: d.upvoteCount,
+    comments: d.comments.totalCount,
+    keywordHit: d.keywordHit,
+    snippet: (bodies.get(d.number) ?? "").replace(/\s+/g, " ").trim().slice(0, 360),
+  }));
+  return { scanned, inWindow, candidates };
+}
+
+function fetchDiscussionBodies(numbers) {
+  const result = new Map();
+  for (let i = 0; i < numbers.length; i += 20) {
+    const slice = numbers.slice(i, i + 20);
+    const fields = slice.map((n) => `d${n}: discussion(number: ${n}) { bodyText }`).join("\n");
+    const data = graphql(`query { repository(owner: "${UPSTREAM_OWNER}", name: "${UPSTREAM_REPO}") { ${fields} } }`);
+    for (const n of slice) result.set(n, data.repository[`d${n}`]?.bodyText ?? "");
+  }
+  return result;
 }
 
 function fetchDocsChanges(sinceIso) {
@@ -215,7 +237,7 @@ function main() {
 
   const docs = fetchDocsChanges(sinceIso);
   const officialApi = fetchOfficialApiSignals();
-  const { scanned, candidates } = fetchRecentCandidates(sinceIso, knownNumbers);
+  const { scanned, inWindow, candidates } = fetchRecentCandidates(sinceIso, knownNumbers);
   candidates.sort((a, b) => b.upvotes - a.upvotes || b.comments - a.comments);
   const works = fetchWorksTodayStatus(worksDoc);
 
@@ -229,6 +251,7 @@ function main() {
     docs,
     officialApi,
     scannedDiscussions: scanned,
+    discussionsInWindow: inWindow,
     candidates,
     worksToday: works,
   };
@@ -257,7 +280,7 @@ function main() {
     console.log(`  - ${x.slug} (#${x.number}): upvotes ${x.oldUpvotes}->${x.upvotes} (${x.upDelta >= 0 ? "+" : ""}${x.upDelta}), comments ${x.oldComments}->${x.comments}`);
   }
 
-  console.log(`\n## 4. 新候选讨论 (扫描 ${scanned} 条更新讨论，筛出 ${candidates.length} 条)`);
+  console.log(`\n## 4. 新候选讨论 (扫描全部 ${scanned} 条，其中 ${inWindow} 条在起始日后更新，筛出 ${candidates.length} 条)`);
   for (const c of candidates) {
     console.log(`- #${c.number} [${c.upvotes}↑ ${c.comments}💬${c.keywordHit ? " kw" : ""}] (${c.createdAt}) ${c.title}\n  ${c.url}\n  ${c.snippet}`);
   }
