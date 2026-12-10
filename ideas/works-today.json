@@ -68,6 +68,19 @@
       "non_affiliation": null,
       "summary": "Dark theme with restrained multicolor accents imported directly through Settings → Appearance → Add a theme.",
       "summary_zh": "带克制多色点缀的深色主题，通过「设置 → 外观 → 添加主题」直接导入。"
+    },
+    {
+      "repo": "jieyuexing/mailelf-mcp",
+      "url": "https://github.com/jieyuexing/mailelf-mcp",
+      "mounts": [
+        "mcp"
+      ],
+      "stars": 0,
+      "stars_as_of": "2026-12-10",
+      "license": "MIT",
+      "non_affiliation": "Unofficial and independent project; not affiliated with or endorsed by T3 Tools Inc., Anthropic, or OpenAI.",
+      "summary": "Safe, non-destructive IMAP stdio MCP server (BODY.PEEK read-only access, mark-read and non-trash move only, system keychain credentials, max 50 UIDs per write).",
+      "summary_zh": "安全的非破坏性 IMAP stdio MCP 服务（只读 BODY.PEEK，仅允许标已读与非废纸篓移动，系统钥匙串存密，单次写上限 50 封）。"
     }
   ],
   "reference": [

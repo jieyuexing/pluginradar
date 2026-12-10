@@ -11,6 +11,7 @@ This list is unofficial and not affiliated with T3 Code or its maintainers.
 | [josikinzz/t3buddy](https://github.com/josikinzz/t3buddy) | mcp, standalone-page | 5 | MIT | None found on 2026-11-19 |
 | [emmsixx/t3code-mcp](https://github.com/emmsixx/t3code-mcp) | mcp | 3 | MIT | Yes: "Not affiliated with or endorsed by T3 Tools Inc. or Clerk." |
 | [danschewy/afterglow-theme](https://github.com/danschewy/afterglow-theme) | custom-css | 0 | MIT | None found on 2026-11-19 |
+| [jieyuexing/mailelf-mcp](https://github.com/jieyuexing/mailelf-mcp) | mcp | 0 | MIT | Yes: "Unofficial and independent project; not affiliated with or endorsed by T3 Tools Inc., Anthropic, or OpenAI." |
 
 Notes, all from the projects' own READMEs:
 
@@ -19,6 +20,7 @@ Notes, all from the projects' own READMEs:
 - **t3-pstack** is a Skill set whose subagents and panels go through T3's `t3-code` MCP tools; its README says it works only inside T3.
 - **t3code-mcp** is a stdio MCP gateway that discovers your T3 Connect machines and calls each machine's official T3 MCP tools; each machine still needs its own OAuth approval. Its README says the published release predates the gateway and to install from source.
 - **t3buddy** is a macOS desktop HUD that reads live thread state from T3's MCP server.
+- **mailelf-mcp** is a standalone stdio IMAP MCP server for T3 Code, Claude Code, and Codex with non-destructive guardrails (`BODY.PEEK` read-only fetches, no send/draft/delete/trash moves, OS keychain storage, max 50 UIDs per write).
 
 ## Listed for reference, outside the mount standard
 
