@@ -9,7 +9,100 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const UPSTREAM_OWNER = "pingdotgg";
 const UPSTREAM_REPO = "t3code";
+const UPSTREAM_SLUG = `${UPSTREAM_OWNER}/${UPSTREAM_REPO}`.toLowerCase();
+const NEW_POST_WINDOW_DAYS = 14;
 const KEYWORD_RE = /\b(plugin|plugins|extension|extensions|hook|hooks|webhook|integration|panel|widget|notification|provider|mcp|skill|theme|tray|sidebar|addon|mod|mods)\b/i;
+const EXTERNAL_GH_REPO_RE = /github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)/gi;
+const GH_NON_REPO_OWNERS = new Set([
+  "orgs", "sponsors", "features", "topics", "collections", "explore", "marketplace",
+  "settings", "notifications", "login", "signup", "apps", "enterprise", "pricing",
+  "security", "about", "readme", "trending", "events", "search",
+]);
+
+export function computeNewPostSinceIso(sinceIso, now = new Date()) {
+  const windowStartIso = `${new Date(now.getTime() - NEW_POST_WINDOW_DAYS * 86400_000).toISOString().slice(0, 10)}T00:00:00Z`;
+  return sinceIso < windowStartIso ? sinceIso : windowStartIso;
+}
+
+export function extractExternalGithubRepos(text) {
+  if (!text) return [];
+  const found = new Set();
+  for (const m of text.matchAll(EXTERNAL_GH_REPO_RE)) {
+    const owner = m[1];
+    const repo = m[2].replace(/\.git$/i, "").replace(/[.,;:!?)]+$/, "");
+    if (!owner || !repo || GH_NON_REPO_OWNERS.has(owner.toLowerCase())) continue;
+    const slug = `${owner}/${repo}`;
+    if (slug.toLowerCase() === UPSTREAM_SLUG) continue;
+    found.add(slug);
+  }
+  return [...found];
+}
+
+export function partitionCandidates({ hits, commentsByNumber, bodiesByNumber, sinceIso, newPostSinceIso }) {
+  const candidates = [];
+  const oldKeywordCandidates = [];
+  let newPostCount = 0;
+  let extRepoCommentCount = 0;
+  let omittedOldCount = 0;
+
+  for (const d of hits) {
+    const base = {
+      number: d.number,
+      title: d.title,
+      url: d.url,
+      createdAt: d.createdAt.slice(0, 10),
+      updatedAt: d.updatedAt.slice(0, 10),
+      upvotes: d.upvoteCount,
+      comments: d.comments.totalCount,
+      keywordHit: d.keywordHit,
+    };
+
+    if (d.createdAt >= newPostSinceIso) {
+      newPostCount += 1;
+      candidates.push({
+        ...base,
+        reason: "new-post",
+        snippet: (bodiesByNumber.get(d.number) ?? "").replace(/\s+/g, " ").trim().slice(0, 360),
+      });
+      continue;
+    }
+
+    const recentComments = (commentsByNumber.get(d.number) ?? []).filter((c) => c.createdAt >= sinceIso);
+    const extRepos = [...new Set(recentComments.flatMap((c) => extractExternalGithubRepos(c.bodyText)))];
+    if (extRepos.length > 0) {
+      extRepoCommentCount += 1;
+      candidates.push({
+        ...base,
+        reason: "ext-repo-comment",
+        externalRepos: extRepos,
+        snippet: (bodiesByNumber.get(d.number) ?? "").replace(/\s+/g, " ").trim().slice(0, 360),
+      });
+      continue;
+    }
+
+    if (d.upvoteCount >= 8 && d.keywordHit) {
+      oldKeywordCandidates.push(base);
+    } else {
+      omittedOldCount += 1;
+    }
+  }
+
+  candidates.sort((a, b) => b.upvotes - a.upvotes || b.comments - a.comments);
+  oldKeywordCandidates.sort((a, b) => b.upvotes - a.upvotes || b.comments - a.comments);
+
+  return {
+    candidates,
+    oldKeywordCandidates,
+    stats: {
+      totalQualified: hits.length,
+      newPostSinceDate: newPostSinceIso.slice(0, 10),
+      newPostCount,
+      extRepoCommentCount,
+      oldKeywordAppendixCount: oldKeywordCandidates.length,
+      omittedOldCount,
+    },
+  };
+}
 
 function ghJson(args, retries = 3) {
   let lastErr;
@@ -106,19 +199,59 @@ function fetchRecentCandidates(sinceIso, knownNumbers) {
     seenCursors.add(conn.pageInfo.endCursor);
     cursor = conn.pageInfo.endCursor;
   }
-  const bodies = fetchDiscussionBodies(hits.map((d) => d.number));
-  const candidates = hits.map((d) => ({
-    number: d.number,
-    title: d.title,
-    url: d.url,
-    createdAt: d.createdAt.slice(0, 10),
-    updatedAt: d.updatedAt.slice(0, 10),
-    upvotes: d.upvoteCount,
-    comments: d.comments.totalCount,
-    keywordHit: d.keywordHit,
-    snippet: (bodies.get(d.number) ?? "").replace(/\s+/g, " ").trim().slice(0, 360),
-  }));
-  return { scanned, inWindow, candidates };
+  const newPostSinceIso = computeNewPostSinceIso(sinceIso);
+  const oldHitsWithComments = hits.filter((d) => d.createdAt < newPostSinceIso && d.comments.totalCount > 0);
+  const commentsByNumber = fetchDiscussionRecentComments(oldHitsWithComments.map((d) => d.number));
+
+  const mainPoolNumbers = hits
+    .filter((d) => {
+      if (d.createdAt >= newPostSinceIso) return true;
+      const recent = (commentsByNumber.get(d.number) ?? []).filter((c) => c.createdAt >= sinceIso);
+      return recent.some((c) => extractExternalGithubRepos(c.bodyText).length > 0);
+    })
+    .map((d) => d.number);
+  const bodiesByNumber = fetchDiscussionBodies(mainPoolNumbers);
+
+  const partitioned = partitionCandidates({
+    hits,
+    commentsByNumber,
+    bodiesByNumber,
+    sinceIso,
+    newPostSinceIso,
+  });
+  return { scanned, inWindow, ...partitioned };
+}
+
+function fetchDiscussionRecentComments(numbers) {
+  const result = new Map();
+  for (let i = 0; i < numbers.length; i += 15) {
+    const slice = numbers.slice(i, i + 15);
+    const fields = slice
+      .map(
+        (n) => `d${n}: discussion(number: ${n}) {
+          comments(last: 50) {
+            nodes {
+              createdAt bodyText
+              replies(last: 20) { nodes { createdAt bodyText } }
+            }
+          }
+        }`,
+      )
+      .join("\n");
+    const data = graphql(`query { repository(owner: "${UPSTREAM_OWNER}", name: "${UPSTREAM_REPO}") { ${fields} } }`);
+    for (const n of slice) {
+      const flat = [];
+      for (const cm of data.repository[`d${n}`]?.comments?.nodes ?? []) {
+        if (!cm) continue;
+        flat.push({ createdAt: cm.createdAt, bodyText: cm.bodyText ?? "" });
+        for (const r of cm.replies?.nodes ?? []) {
+          if (r) flat.push({ createdAt: r.createdAt, bodyText: r.bodyText ?? "" });
+        }
+      }
+      result.set(n, flat);
+    }
+  }
+  return result;
 }
 
 function fetchDiscussionBodies(numbers) {
@@ -237,8 +370,7 @@ function main() {
 
   const docs = fetchDocsChanges(sinceIso);
   const officialApi = fetchOfficialApiSignals();
-  const { scanned, inWindow, candidates } = fetchRecentCandidates(sinceIso, knownNumbers);
-  candidates.sort((a, b) => b.upvotes - a.upvotes || b.comments - a.comments);
+  const { scanned, inWindow, candidates, oldKeywordCandidates, stats: candidatePoolStats } = fetchRecentCandidates(sinceIso, knownNumbers);
   const works = fetchWorksTodayStatus(worksDoc);
 
   const report = {
@@ -252,7 +384,9 @@ function main() {
     officialApi,
     scannedDiscussions: scanned,
     discussionsInWindow: inWindow,
+    candidatePoolStats,
     candidates,
+    oldKeywordCandidates,
     worksToday: works,
   };
 
@@ -280,9 +414,18 @@ function main() {
     console.log(`  - ${x.slug} (#${x.number}): upvotes ${x.oldUpvotes}->${x.upvotes} (${x.upDelta >= 0 ? "+" : ""}${x.upDelta}), comments ${x.oldComments}->${x.comments}`);
   }
 
-  console.log(`\n## 4. 新候选讨论 (扫描全部 ${scanned} 条，其中 ${inWindow} 条在起始日后更新，筛出 ${candidates.length} 条)`);
+  console.log(
+    `\n## 4. 新候选讨论 (扫描全部 ${scanned} 条，其中 ${inWindow} 条在起始日后更新，初筛 ${candidatePoolStats.totalQualified} 条 → 必读主池 ${candidates.length} 条 [自 ${candidatePoolStats.newPostSinceDate} 起新帖 ${candidatePoolStats.newPostCount} + 窗口内老帖新评含外部仓 ${candidatePoolStats.extRepoCommentCount}]；老帖关键词附表 ${oldKeywordCandidates.length} 条；其余老帖跳过 ${candidatePoolStats.omittedOldCount} 条)`,
+  );
   for (const c of candidates) {
-    console.log(`- #${c.number} [${c.upvotes}↑ ${c.comments}💬${c.keywordHit ? " kw" : ""}] (${c.createdAt}) ${c.title}\n  ${c.url}\n  ${c.snippet}`);
+    const tag = c.reason === "new-post" ? "new" : `ext-repo: ${c.externalRepos.join(", ")}`;
+    console.log(`- #${c.number} [${c.upvotes}↑ ${c.comments}💬${c.keywordHit ? " kw" : ""} | ${tag}] (${c.createdAt}) ${c.title}\n  ${c.url}\n  ${c.snippet}`);
+  }
+  if (oldKeywordCandidates.length > 0) {
+    console.log(`\n### 附：老帖中 ≥8 赞且标题含扩展关键词 (${oldKeywordCandidates.length}，供速扫)`);
+    for (const c of oldKeywordCandidates) {
+      console.log(`- #${c.number} [${c.upvotes}↑ ${c.comments}💬] (${c.createdAt}) ${c.title} ${c.url}`);
+    }
   }
 
   console.log(`\n## 5. works-today 仓库复核 (${works.length})`);
