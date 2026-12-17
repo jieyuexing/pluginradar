@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "as_of": "2026-12-10",
+  "as_of": "2026-12-17",
   "official_api": {
     "status": "not-available",
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-17",
     "tracking_url": "https://github.com/pingdotgg/t3code/discussions/6714",
-    "summary": "No official plugin API in upstream docs/user yet, and no plugin-system change has landed on main (checked 2026-12-10). The experimental upstream PR that turns features into replaceable builtin plugins with hot reload (#40222, opened 2026-11-21) is still labeled DO NOT MERGE, has no new commits since it opened and no maintainer review; an outside contributor has stacked follow-up PRs on its branch (#45555, #45556, #45557), also unreviewed. Since 2026-12-08 the desktop app can load a custom frontend from a build folder or a Vite dev server (docs/user/custom-frontends.md), so a personal fork's web client can run in the installed app; that is not a plugin API. Open entries today: Custom CSS, MCP, Skills, and standalone apps over MCP/CLI.",
-    "summary_zh": "上游 docs/user 尚无官方插件 API，main 上也还没有合入插件系统相关改动（2026-12-10 核对）。把各功能改成可替换内置插件并支持热重载的实验 PR（#40222，2026-11-21 开）仍标着 DO NOT MERGE，开出后没有新提交，也没有维护者评审；有外部贡献者在它的分支上叠了后续 PR（#45555、#45556、#45557），同样未评审。2026-12-08 起桌面版可从构建目录或 Vite 开发服务器加载自定义前端（docs/user/custom-frontends.md），自己 fork 的网页端可以跑在已安装的应用里，但这不是插件 API。当前官方开放入口：Custom CSS 主题、MCP、Skill 与经 MCP/CLI 连接的独立工具。"
+    "summary": "No official plugin API in upstream docs/user yet, and no plugin-system change has landed on main (checked 2026-12-17). The experimental upstream PR that turns features into replaceable builtin plugins with hot reload (#40222, opened 2026-11-21) is still labeled DO NOT MERGE, still has no new commits since 2026-11-21 (head 892e3afb82) and no maintainer review; an outside contributor has stacked follow-up PRs on its branch (#45555, #45556, #45557), also unreviewed. Since 2026-12-08 the desktop app can load a custom frontend from a build folder or a Vite dev server (docs/user/custom-frontends.md), so a personal fork's web client can run in the installed app; that is not a plugin API. Open entries today: Custom CSS, MCP, Skills, and standalone apps over MCP/CLI.",
+    "summary_zh": "上游 docs/user 尚无官方插件 API，main 上也还没有合入插件系统相关改动（2026-12-17 核对）。把各功能改成可替换内置插件并支持热重载的实验 PR（#40222，2026-11-21 开）仍标着 DO NOT MERGE，2026-11-21 之后没有新提交（PR 头仍是 892e3afb82），也没有维护者评审；有外部贡献者在它的分支上叠了后续 PR（#45555、#45556、#45557），同样未评审。2026-12-08 起桌面版可从构建目录或 Vite 开发服务器加载自定义前端（docs/user/custom-frontends.md），自己 fork 的网页端可以跑在已安装的应用里，但这不是插件 API。当前官方开放入口：Custom CSS 主题、MCP、Skill 与经 MCP/CLI 连接的独立工具。"
   },
   "ideas": [
     {
@@ -41,14 +41,19 @@
           "url": "https://github.com/pingdotgg/t3code/discussions/6977",
           "title": "[RFC]: Local app integration SDK and custom project surfaces MVP",
           "date": "2026-08-13"
+        },
+        {
+          "url": "https://github.com/pingdotgg/t3code/discussions/54452",
+          "title": "Plugins: let people add their own features and interface changes (runnable fork prototype)",
+          "date": "2026-12-12"
         }
       ],
       "demand": {
         "basis": "discussion",
-        "upvotes": 29,
+        "upvotes": 30,
         "comments": 9,
         "url": "https://github.com/pingdotgg/t3code/discussions/6714",
-        "as_of": "2026-12-03"
+        "as_of": "2026-12-17"
       },
       "mount_today": {
         "type": "needs-plugin-api",
@@ -57,9 +62,9 @@
       },
       "review": {
         "value": "high",
-        "reasons": "29 upvotes and 9 comments (was 24 and 7 on 2026-11-19), the highest among the platform ideas, and two later posts propose concrete designs, an RFC and a runnable prototype. docs/user on main still describe no plugin API (read 2026-12-03).",
-        "reasons_zh": "29 个 upvote、9 条评论（2026-11-19 时为 24 和 7），平台类想法里最多；后来又有两条帖子给出具体设计，一份 RFC 和一个可运行的原型。上游 main 的 docs/user 仍没有插件 API（2026-12-03 核对）。",
-        "as_of": "2026-12-03",
+        "reasons": "30 upvotes and 9 comments (read 2026-12-17; was 24 and 7 on 2026-11-19), the highest among the platform ideas. Later posts propose concrete designs: an RFC and two runnable prototypes, the newest (2026-12-12) a plugin system kept in sync with main on a fork. docs/user on main still describe no plugin API (read 2026-12-17).",
+        "reasons_zh": "30 个 upvote、9 条评论（2026-12-17 读取；2026-11-19 时为 24 和 7），平台类想法里最多。后来的帖子给出了具体设计：一份 RFC 和两个可运行原型，最新一个（2026-12-12）是在 fork 上实现并与 main 保持同步的插件系统。上游 main 的 docs/user 仍没有插件 API（2026-12-17 核对）。",
+        "as_of": "2026-12-17",
         "action": "keep"
       },
       "status": "open"
@@ -195,10 +200,10 @@
       ],
       "demand": {
         "basis": "discussion",
-        "upvotes": 77,
+        "upvotes": 85,
         "comments": 1,
         "url": "https://github.com/pingdotgg/t3code/discussions/33424",
-        "as_of": "2026-11-19"
+        "as_of": "2026-12-17"
       },
       "mount_today": {
         "type": "needs-plugin-api",
@@ -207,9 +212,9 @@
       },
       "review": {
         "value": "medium",
-        "reasons": "77 upvotes but one comment, the highest upvote count of any idea here, and its author offers to upstream it. Purely cosmetic, so a good test of a script-level plugin API but small daily value for most users (inference).",
-        "reasons_zh": "77 个 upvote 但只有一条评论，是这里 upvote 最多的想法，作者也愿意提交到上游。纯装饰性，适合用来检验能执行脚本的插件 API，对多数用户日常价值不大（推断）。",
-        "as_of": "2026-11-19",
+        "reasons": "85 upvotes but one comment (read 2026-12-17; was 77 on 2026-11-19), the highest upvote count of any idea here, and its author offers to upstream it. Purely cosmetic, so a good test of a script-level plugin API but small daily value for most users (inference).",
+        "reasons_zh": "85 个 upvote 但只有一条评论（2026-12-17 读取；2026-11-19 时为 77），是这里 upvote 最多的想法，作者也愿意提交到上游。纯装饰性，适合用来检验能执行脚本的插件 API，对多数用户日常价值不大（推断）。",
+        "as_of": "2026-12-17",
         "action": "keep"
       },
       "status": "open"
@@ -235,10 +240,10 @@
       ],
       "demand": {
         "basis": "discussion",
-        "upvotes": 12,
-        "comments": 6,
+        "upvotes": 18,
+        "comments": 9,
         "url": "https://github.com/pingdotgg/t3code/discussions/31591",
-        "as_of": "2026-12-10"
+        "as_of": "2026-12-17"
       },
       "mount_today": {
         "type": "needs-plugin-api",
@@ -247,9 +252,9 @@
       },
       "review": {
         "value": "low",
-        "reasons": "Two discussions: the first now has 12 upvotes and 6 comments (read 2026-12-10), the second had 9 upvotes on 2026-11-19. It fixes a real annoyance with tall MCP app cards, but it is a per-server display setting that fits core better than a plugin (inference); docs/user describe no collapse control (html-renders.md).",
-        "reasons_zh": "两条讨论：第一条现有 12 个 upvote、6 条评论（2026-12-10 读取），第二条 2026-11-19 时 9 个 upvote。它解决的是高大的 MCP 应用卡片这个实际麻烦，但属于按服务器的显示设置，放核心比做插件更合适（推断）；docs/user 没有折叠控制（html-renders.md）。",
-        "as_of": "2026-12-10",
+        "reasons": "Two discussions: the first now has 18 upvotes and 9 comments (read 2026-12-17; was 12 and 6 on 2026-12-10), the second had 9 upvotes on 2026-11-19. It fixes a real annoyance with tall MCP app cards, but it is a per-server display setting that fits core better than a plugin (inference); docs/user describe no collapse control (html-renders.md).",
+        "reasons_zh": "两条讨论：第一条现有 18 个 upvote、9 条评论（2026-12-17 读取；2026-12-10 时为 12 和 6），第二条 2026-11-19 时 9 个 upvote。它解决的是高大的 MCP 应用卡片这个实际麻烦，但属于按服务器的显示设置，放核心比做插件更合适（推断）；docs/user 没有折叠控制（html-renders.md）。",
+        "as_of": "2026-12-17",
         "action": "keep"
       },
       "status": "open"
@@ -276,14 +281,19 @@
           "url": "https://github.com/pingdotgg/t3code/discussions/6837#discussioncomment-19273919",
           "title": "Action list and coordinator dashboard (comment by P4rcev4l on #6837)",
           "date": "2026-10-29"
+        },
+        {
+          "url": "https://github.com/pingdotgg/t3code/discussions/57505",
+          "title": "Pin provider usage limits to the macOS menu bar (prototype in a personal CodexBar build)",
+          "date": "2026-12-16"
         }
       ],
       "demand": {
         "basis": "discussion",
-        "upvotes": 56,
-        "comments": 31,
+        "upvotes": 61,
+        "comments": 34,
         "url": "https://github.com/pingdotgg/t3code/discussions/6889",
-        "as_of": "2026-12-10"
+        "as_of": "2026-12-17"
       },
       "mount_today": {
         "type": "mcp",
@@ -293,9 +303,9 @@
       },
       "review": {
         "value": "high",
-        "reasons": "56 upvotes and 31 comments (read 2026-12-10; was 49 and 29 on 2026-12-03). A companion app that reads thread state over the official MCP server already exists (t3buddy, works-today.md), so a first version needs no plugin API.",
-        "reasons_zh": "56 个 upvote、31 条评论（2026-12-10 读取；2026-12-03 时为 49 和 29）。经官方 MCP 服务器读线程状态的伴侣应用已经存在（t3buddy，见 works-today.md），做第一版不需要插件 API。",
-        "as_of": "2026-12-10",
+        "reasons": "61 upvotes and 34 comments (read 2026-12-17; was 56 and 31 on 2026-12-10). A companion app that reads thread state over the official MCP server already exists (t3buddy, works-today.md), and a 2026-12-16 post shows account usage limits in the menu bar from a personal CodexBar build, so a first version needs no plugin API.",
+        "reasons_zh": "61 个 upvote、34 条评论（2026-12-17 读取；2026-12-10 时为 56 和 31）。经官方 MCP 服务器读线程状态的伴侣应用已经存在（t3buddy，见 works-today.md），2026-12-16 又有帖子用自建的 CodexBar 在菜单栏显示各账号额度，做第一版不需要插件 API。",
+        "as_of": "2026-12-17",
         "action": "keep"
       },
       "status": "open"
@@ -367,10 +377,10 @@
       ],
       "demand": {
         "basis": "discussion",
-        "upvotes": 31,
-        "comments": 8,
+        "upvotes": 37,
+        "comments": 12,
         "url": "https://github.com/pingdotgg/t3code/discussions/15823",
-        "as_of": "2026-12-10"
+        "as_of": "2026-12-17"
       },
       "mount_today": {
         "type": "skill",
@@ -380,9 +390,9 @@
       },
       "review": {
         "value": "high",
-        "reasons": "31 upvotes, 8 comments (read 2026-12-10), plus a second post (5 upvotes). The duplicated-skill problem is concrete, and a Skill or a standalone tool can start on it today (composer.md); docs/user describe no cross-provider skill view.",
-        "reasons_zh": "31 个 upvote、8 条评论（2026-12-10 读取），另有一条帖子（5 个 upvote）。Skill 重复的问题很具体，Skill 或独立工具现在就能着手（composer.md）；docs/user 里没有跨提供方的 Skill 视图。",
-        "as_of": "2026-12-10",
+        "reasons": "37 upvotes, 12 comments (read 2026-12-17; was 31 and 8 on 2026-12-10), plus a second post (5 upvotes). The duplicated-skill problem is concrete, and a Skill or a standalone tool can start on it today (composer.md); docs/user describe no cross-provider skill view.",
+        "reasons_zh": "37 个 upvote、12 条评论（2026-12-17 读取；2026-12-10 时为 31 和 8），另有一条帖子（5 个 upvote）。Skill 重复的问题很具体，Skill 或独立工具现在就能着手（composer.md）；docs/user 里没有跨提供方的 Skill 视图。",
+        "as_of": "2026-12-17",
         "action": "keep"
       },
       "status": "open"
@@ -444,10 +454,10 @@
       ],
       "demand": {
         "basis": "discussion",
-        "upvotes": 39,
-        "comments": 16,
+        "upvotes": 44,
+        "comments": 19,
         "url": "https://github.com/pingdotgg/t3code/discussions/13073",
-        "as_of": "2026-12-10"
+        "as_of": "2026-12-17"
       },
       "mount_today": {
         "type": "needs-plugin-api",
@@ -457,9 +467,9 @@
       },
       "review": {
         "value": "medium",
-        "reasons": "39 upvotes, 16 comments (read 2026-12-10; was 29 and 14 on 2026-11-26). Usage already shows estimated cost by model and lets you set custom prices (usage.md), but docs/user describe no per-thread total, so part of the ask is open. It reads T3's own data, so core may fit better than a plugin (inference).",
-        "reasons_zh": "39 个 upvote、16 条评论（2026-12-10 读取；2026-11-26 时为 29 和 14）。Usage 已经按模型显示估算费用，也能设自定义价格（usage.md），但 docs/user 没有线程级合计，所以这条还有一部分没满足。它读的是 T3 自己的数据，放核心可能比做插件合适（推断）。",
-        "as_of": "2026-12-10",
+        "reasons": "44 upvotes, 19 comments (read 2026-12-17; was 39 and 16 on 2026-12-10). Usage already shows estimated cost by model and lets you set custom prices (usage.md), but docs/user describe no per-thread total, so part of the ask is open. It reads T3's own data, so core may fit better than a plugin (inference).",
+        "reasons_zh": "44 个 upvote、19 条评论（2026-12-17 读取；2026-12-10 时为 39 和 16）。Usage 已经按模型显示估算费用，也能设自定义价格（usage.md），但 docs/user 没有线程级合计，所以这条还有一部分没满足。它读的是 T3 自己的数据，放核心可能比做插件合适（推断）。",
+        "as_of": "2026-12-17",
         "action": "keep"
       },
       "status": "open"
@@ -495,10 +505,10 @@
       ],
       "demand": {
         "basis": "discussion",
-        "upvotes": 29,
-        "comments": 17,
+        "upvotes": 36,
+        "comments": 22,
         "url": "https://github.com/pingdotgg/t3code/discussions/15137",
-        "as_of": "2026-12-03"
+        "as_of": "2026-12-17"
       },
       "mount_today": {
         "type": "needs-plugin-api",
@@ -508,9 +518,9 @@
       },
       "review": {
         "value": "medium",
-        "reasons": "29 upvotes, 17 comments (was 23 and 12 on 2026-11-23), plus a second post asking for the same data in orchestrator_capabilities. docs/user/outside-agents.md still lists projects, threads, providers and models, not quota (read 2026-12-03). It is a small addition to T3's own MCP server, and quota-aware routing depends on it (inference).",
-        "reasons_zh": "29 个 upvote、17 条评论（2026-11-23 时为 23 和 12），另有一条帖子要求在 orchestrator_capabilities 里给出同样的数据。docs/user/outside-agents.md 仍只列项目、线程、提供方和模型，没有额度（2026-12-03 核对）。这是给 T3 自己的 MCP 服务器加个小功能，按额度选提供方以它为前提（推断）。",
-        "as_of": "2026-12-03",
+        "reasons": "36 upvotes, 22 comments (read 2026-12-17; was 29 and 17 on 2026-12-03), plus a second post asking for the same data in orchestrator_capabilities. docs/user/outside-agents.md still lists projects, threads, providers and models, not quota (read 2026-12-17). It is a small addition to T3's own MCP server, and quota-aware routing depends on it (inference).",
+        "reasons_zh": "36 个 upvote、22 条评论（2026-12-17 读取；2026-12-03 时为 29 和 17），另有一条帖子要求在 orchestrator_capabilities 里给出同样的数据。docs/user/outside-agents.md 仍只列项目、线程、提供方和模型，没有额度（2026-12-17 核对）。这是给 T3 自己的 MCP 服务器加个小功能，按额度选提供方以它为前提（推断）。",
+        "as_of": "2026-12-17",
         "action": "keep"
       },
       "status": "open"
@@ -592,6 +602,46 @@
         "reasons": "82 upvotes and 30 comments on the first post (read 2026-12-10), 15 upvotes on the second (counts not added), and a fork with nested project folders (not run for this list). docs/user list the group-by-project mode and, since 2026-12-08, thread groups in Labs, which group threads rather than projects (thread-sidebar.md, read 2026-12-10). It needs sidebar internals and stored settings, so upstream may build it as a core feature (inference).",
         "reasons_zh": "第一条帖子 82 个 upvote、30 条评论（2026-12-10 读取），第二条 15 个 upvote（不相加），另有一个实现了项目多级文件夹的 fork（本列表没有运行过）。docs/user 有按项目分组的模式，2026-12-08 起 Labs 里还有线程分组，但分的是线程不是项目（thread-sidebar.md，2026-12-10 核对）。它要用到侧边栏内部逻辑和设置存储，上游可能直接做成核心功能（推断）。",
         "as_of": "2026-12-10",
+        "action": "keep"
+      },
+      "status": "open"
+    },
+    {
+      "slug": "markdown-viewers",
+      "title": "Pluggable Markdown viewers with richer rendering, in-place edits and review marks",
+      "title_zh": "可插拔的 Markdown 查看器：更丰富的渲染、就地编辑与审阅批注",
+      "problem": "Agents write plans and specs in Markdown. The file preview renders GFM, Mermaid and math, but not richer syntax such as Vega-Lite charts, MyST grids or admonitions, and the rendered view cannot edit a block in place or hold review comments and suggested edits. One post asks for a viewer extension point: a viewer registered for some file extensions, running in a sandboxed iframe and talking to T3 over a small postMessage protocol, with an existing VS Code extension ready to embed. A second post asks to comment on rendered files, and a commenter there has built passage comments and CriticMarkup suggested edits as a custom frontend.",
+      "problem_zh": "Agent 用 Markdown 写计划和规格。文件预览能渲染 GFM、Mermaid 和数学公式，但渲染不了 Vega-Lite 图表、MyST 网格、提示框这类更丰富的语法，渲染视图里也不能就地改某一块，或留下审阅评论和修改建议。一条帖子要的是查看器扩展点：按文件扩展名注册查看器，跑在沙箱 iframe 里，通过一个小的 postMessage 协议和 T3 通信，并且已有现成的 VS Code 扩展可以直接嵌入。另一条帖子要求能在渲染后的文件上评论，帖子下已有人用自定义前端做出了按段落评论和 CriticMarkup 修改建议。",
+      "category": "ui-surfaces",
+      "sources": [
+        {
+          "url": "https://github.com/pingdotgg/t3code/discussions/38353",
+          "title": "Optional Rich Markdown Editor: advanced viewer + source-respecting editor in a sandboxed iframe",
+          "date": "2026-11-17"
+        },
+        {
+          "url": "https://github.com/pingdotgg/t3code/discussions/6965#discussioncomment-20412212",
+          "title": "Inline comments on assistant responses and rendered files (custom-frontend prototype in a comment on #6965)",
+          "date": "2026-12-15"
+        }
+      ],
+      "demand": {
+        "basis": "discussion",
+        "upvotes": 5,
+        "comments": 5,
+        "url": "https://github.com/pingdotgg/t3code/discussions/38353",
+        "as_of": "2026-12-17"
+      },
+      "mount_today": {
+        "type": "needs-plugin-api",
+        "note": "No documented entry registers a viewer for a file type. The working prototypes run as custom frontends (docs/user/custom-frontends.md), which replace the web client rather than add to it.",
+        "note_zh": "文档里没有按文件类型注册查看器的入口。现有可运行原型是以自定义前端（docs/user/custom-frontends.md）方式运行的，等于替换整个网页端，而不是往里加东西。"
+      },
+      "review": {
+        "value": "medium",
+        "reasons": "Two independent posts (5 upvotes and 5 comments; 6 and 6; read 2026-12-17) with several comments asking for in-place editing, plus two runnable custom-frontend prototypes and a VS Code extension to embed. Upvotes are low, but a per-file-type viewer in a sandbox is a clean plugin shape; docs/user cover line comments on workspace files and Cite on replies (diffs.md, composer.md), not editing or review marks in the rendered view.",
+        "reasons_zh": "两条独立帖子（5 个 upvote、5 条评论；6 和 6；2026-12-17 读取），多条评论要求就地编辑，另有两个以自定义前端方式运行的原型和一个可嵌入的 VS Code 扩展。赞数不高，但按文件类型注册、跑在沙箱里的查看器是很标准的插件形态；docs/user 只有工作区文件的行评论和回复里的 Cite（diffs.md、composer.md），没有渲染视图里的编辑或审阅批注。",
+        "as_of": "2026-12-17",
         "action": "keep"
       },
       "status": "open"
@@ -752,10 +802,10 @@
       ],
       "demand": {
         "basis": "discussion",
-        "upvotes": 5,
-        "comments": 3,
+        "upvotes": 8,
+        "comments": 5,
         "url": "https://github.com/pingdotgg/t3code/discussions/42343",
-        "as_of": "2026-12-03"
+        "as_of": "2026-12-17"
       },
       "mount_today": {
         "type": "needs-plugin-api",
@@ -765,9 +815,9 @@
       },
       "review": {
         "value": "medium",
-        "reasons": "Three independent posts (5, 3 and 6 upvotes, read 2026-12-03) and a working prototype in the first; several comments add self-hosted trackers and enterprise hosts. Upvotes are low, and upstream may keep adding providers one by one (inference).",
-        "reasons_zh": "三条独立帖子（5、3、6 个 upvote，2026-12-03 读取），第一条附可运行原型；多条评论补充了自托管跟踪系统和企业托管服务的用例。赞数不高，上游也可能继续逐个加提供方（推断）。",
-        "as_of": "2026-12-03",
+        "reasons": "Three independent posts (the first now 8 upvotes and 5 comments, read 2026-12-17, was 5 and 3 on 2026-12-03; the others 3 and 6 upvotes on 2026-12-03) and a working prototype in the first; several comments add self-hosted trackers and enterprise hosts. Upvotes are low, and upstream may keep adding providers one by one (inference).",
+        "reasons_zh": "三条独立帖子（第一条现有 8 个 upvote、5 条评论，2026-12-17 读取，2026-12-03 时为 5 和 3；另两条 2026-12-03 时 3 和 6 个 upvote），第一条附可运行原型；多条评论补充了自托管跟踪系统和企业托管服务的用例。赞数不高，上游也可能继续逐个加提供方（推断）。",
+        "as_of": "2026-12-17",
         "action": "keep"
       },
       "status": "open"
